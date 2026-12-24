@@ -16,9 +16,16 @@ function status(){const n=Object.values(wait).some(Boolean);bar(bad||(n?(navigat
 let sT;const later=()=>{clearTimeout(sT);sT=setTimeout(status,1200)};
 // الكتابة بتتحفظ على الموبايل فوراً، وبتتبعت للسحابة أول ما النت ييجي
 const write=p=>new Promise((ok,no)=>{let done=false;const t=setTimeout(()=>{done=true;ok()},1500);p.then(()=>{clearTimeout(t);if(!done)ok()},e=>{clearTimeout(t);if(done){bad='في حركة ما اتحفظتش على السحابة: '+say(e)+' راجع السجل.';status()}else no(e)})});
-const api={collection:c=>({onSnapshot:(n,e)=>base().collection(c).onSnapshot({includeMetadataChanges:true},s=>{wait[c]=!!s.metadata.hasPendingWrites;later();n(s)},e)}),
+const api={collection:(c,o)=>({onSnapshot:(n,e)=>(o?base().collection(c).orderBy(o[0],o[1]).limit(o[2]):base().collection(c)).onSnapshot({includeMetadataChanges:true},s=>{wait[c]=!!s.metadata.hasPendingWrites;later();n(s)},e)}),
  doc:p=>{const [c,i]=p.split('/'),d=base().collection(c).doc(i);return{set:x=>write(d.set(x)),update:x=>write(d.set(x,{merge:true})),delete:()=>write(d.delete())}}};
 self.claude={use:n=>n==='db'?got:Promise.resolve(null)};
+// الموظفين: كل واحد حسابه في members/{uid}، وصاحب الشغل بس اللي بيضيف ويوقف
+self.RM={role:'owner',say,
+ onStaff:(n,e)=>fs.collection('members').where('o','==',user.uid).onSnapshot(s=>n(s.docs.map(d=>({id:d.id,...d.data()}))),e),
+ setStaff:(id,on)=>fs.collection('members').doc(id).set({on},{merge:true}),
+ async addStaff(o){const a=firebase.initializeApp(self.RM_CONFIG,'staff'+Date.now());try{const au=a.auth();await au.setPersistence('none');const r=await au.createUserWithEmailAndPassword(o.email,o.pw);await fs.collection('members').doc(r.user.uid).set({o:user.uid,n:o.n,email:o.email,role:'col',on:true});await au.signOut()}finally{a.delete().catch(()=>{})}},
+ send:(id,x)=>write(fs.collection('users').doc(self.RM.me.o).collection('inbox').doc(id).set(x)),
+ watch(b,m,e){const R=fs.collection('users').doc(self.RM.me.o);R.collection('board').onSnapshot(b,e);R.collection('inbox').where('by','==',user.uid).onSnapshot({includeMetadataChanges:true},s=>{wait.inbox=!!s.metadata.hasPendingWrites;later();m(s)},e)}};
 function login(){gate(`<main style="padding-top:24px"><h2>دخول السيستم</h2><form id="lg"><label for="em">الإيميل<input id="em" type="email" autocomplete="username" inputmode="email" dir="ltr" required></label><label for="pw">الباسورد<input id="pw" type="password" autocomplete="current-password" dir="ltr" minlength="6" required></label><p id="le" class="bad" role="alert"></p><button class="pri save">دخول</button><p><button type="button" id="nu" style="width:100%">أول مرة: اعمل حساب</button></p><p><button type="button" id="fp" style="width:100%">نسيت الباسورد</button></p></form></main>`);
  const go=async f=>{$('le').textContent='';try{await f()}catch(e){$('le').textContent=say(e)}};
  $('lg').onsubmit=e=>{e.preventDefault();go(()=>auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value))};
@@ -33,6 +40,7 @@ async function enter(){$('gate').hidden=true;$('msg').hidden=false;let s;
  try{s=await base().collection('meta').get({source:'cache'});if(!s.empty){ungate();return give(api)}}catch(e){}
  try{s=await base().collection('meta').get()}catch(e){return gate(`<main style="padding-top:24px"><h2>مش قادر يفتح الدفتر</h2><p class="bad">${say(e)}</p><p><button onclick="location.reload()" style="width:100%">جرّب تاني</button></p></main>`)}
  if(!s.empty){ungate();return give(api)}
+ try{const m=await fs.collection('members').doc(user.uid).get();if(m.exists&&m.data().o!==user.uid){self.RM.role='col';self.RM.uid=user.uid;self.RM.me=m.data();ungate();return give(api)}}catch(e){}
  if(s.metadata.fromCache)return gate('<main style="padding-top:24px"><h2>محتاج نت أول مرة</h2><p>افتح النت وجرّب تاني عشان ينزل الدفتر.</p><p><button onclick="location.reload()" style="width:100%">جرّب تاني</button></p></main>');
  first()}
 async function backup(){const data={};for(const c of COLS){data[c]={};(await base().collection(c).get({source:'cache'})).docs.forEach(d=>data[c][d.id]=d.data())}
