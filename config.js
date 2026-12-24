@@ -1,2 +1,9 @@
 // بيانات ربط قاعدة البيانات (Firebase). القيم دي عامة ومش سرية، والحماية من قواعد Firestore.
-self.RM_CONFIG = null;
+self.RM_CONFIG = {
+  apiKey: "AIzaSyA13uf1h4ceagkiBf7FGsuX2SZf7orhPEs",
+  authDomain: "rm-workshop-7eec9.firebaseapp.com",
+  projectId: "rm-workshop-7eec9",
+  storageBucket: "rm-workshop-7eec9.firebasestorage.app",
+  messagingSenderId: "2720322085",
+  appId: "1:2720322085:web:9898dd4a54516b10e7a5cc"
+};
