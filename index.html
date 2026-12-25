@@ -67,7 +67,7 @@ label{display:block;margin-top:12px;font-weight:600;font-size:15px}label input,l
 .ln{grid-column:1/-1;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin-top:12px}.ln .x{width:100%;margin-top:10px;color:var(--bad);min-height:40px}.ln p{text-align:end;margin:8px 0 0}
 .add{grid-column:1/-1;margin-top:10px;border:1.5px dashed var(--or)}
 .save{width:100%;min-height:54px;font-size:18px;margin-top:16px}.del{width:100%;margin-top:8px;color:var(--bad)}
-#toast{position:fixed;left:16px;right:16px;bottom:76px;max-width:480px;margin:auto;background:#1e1410;color:#fff;border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5}#toast button{background:var(--or);color:#1e1410;padding:4px 16px}
+#toast{position:fixed;left:16px;right:16px;top:calc(72px + env(safe-area-inset-top));max-width:480px;margin:auto;background:#1e1410;color:#fff;border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5}#toast{pointer-events:none;box-shadow:0 6px 24px #0006;margin:0 auto!important}#toast button{pointer-events:auto;background:var(--or);color:#1e1410;padding:4px 16px}
 
 /* الشكل الجديد */
 :root{--bg:#f5f1ee;--card:#fff;--soft:#ece5e0;--line:#e3d9d2;--sh:0 1px 2px #1e14100f,0 4px 14px #1e14100a}
