@@ -1,6 +1,6 @@
 // الربط بين السيستم وقاعدة البيانات السحابية: دخول، حفظ، شغل من غير نت، ونسخ احتياطي.
 {
-const COLS=['models','items','parties','log','meta','orders','photos','ads','leads','wants','debts'];
+const COLS=['models','items','parties','log','meta','orders','photos','ads','leads','wants','debts','assets'];
 const $=i=>document.getElementById(i);
 const TXT={'auth/invalid-credential':'الإيميل أو الباسورد غلط.','auth/wrong-password':'الإيميل أو الباسورد غلط.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/invalid-email':'الإيميل مكتوب غلط.','auth/email-already-in-use':'الإيميل ده عليه حساب. دوس دخول.','auth/weak-password':'الباسورد لازم 6 حروف أو أكتر.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب تاني.','auth/network-request-failed':'مفيش نت. جرّب تاني.','auth/operation-not-allowed':'الدخول بالإيميل مش متفعّل في Firebase.','permission-denied':'قاعدة البيانات رافضة. راجع القواعد في Firebase.'};
 const say=e=>TXT[e&&e.code]||'حصلت مشكلة، جرّب تاني.';
