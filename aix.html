@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>check</title><button id="b">run</button><pre id="o"></pre>
+<script src="config.js"></script><script src="lib/ai.js"></script><script>
+const L=t=>o.textContent+=t+'\n';addEventListener('error',e=>L('ERR '+e.message));addEventListener('unhandledrejection',e=>L('REJ '+(e.reason?.message||e.reason)));
+b.onclick=async()=>{const M=[...RM_MODELS];for(const m of M){self.RM_MODELS=[m];const t=Date.now();let f=0;try{const r=await RM_ASK({sys:'رد بكلمة واحدة',contents:[{role:'user',parts:[{text:'قول تمام'}]}]},()=>{f=f||Date.now()-t});L(m+' OK first '+f+' total '+(Date.now()-t)+' '+r)}catch(e){L(m+' FAIL '+(Date.now()-t)+'ms code='+e.code+' msg='+e.message+' data='+JSON.stringify(e.customErrorData||{}).slice(0,900))}}L('DONE')}
+</script>

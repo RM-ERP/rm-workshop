@@ -22,6 +22,8 @@ self.claude={use:n=>n==='db'?got:Promise.resolve(null)};
 // الموظفين: كل واحد حسابه في members/{uid}، وصاحب الشغل بس اللي بيضيف ويوقف
 self.RM={role:'owner',say,
  uid0:()=>user.uid,
+ // حفظ مجموعة مرة واحدة
+ async many(col,w){for(let k=0;k<w.length;k+=400){const b=fs.batch();for(const [i,x] of w.slice(k,k+400))b.set(base().collection(col).doc(i),x);await write(b.commit())}},
  // نسخة الكتالوج العامة: pub/{uid}_w للجملة و pub/{uid}_r للقطاعي
  pub:(k,x)=>Promise.race([fs.collection('pub').doc(user.uid+'_'+k).set({...x,o:user.uid}),new Promise((_,n)=>setTimeout(()=>n({code:'slow'}),15000))]),
  onStaff:(n,e)=>fs.collection('members').where('o','==',user.uid).onSnapshot(s=>n(s.docs.map(d=>({id:d.id,...d.data()}))),e),
