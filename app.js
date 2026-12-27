@@ -447,6 +447,7 @@ const aiSys=(k=aiMode)=>`إنت شريك محمود، صاحب ورشة شباش
 قواعد:
 - استخدم الأرقام اللي في البيانات بس. مكسب الجوز محسوب جاهز في البيانات: لو موجب يبقى الموديل كسبان حتى لو قليل، وما تقولش بيخسر غير لو سالب. لو رقم ناقص أو صفر قول إنه مش متسجل، وما تخمنش.
 - ابدأ بالخلاصة، وبعدها ٣ خطوات بالكتير بترتيب الأهمية، ومع كل خطوة الرقم اللي بنيت عليه.
+- اتكلم بهدوء واحترام زي موظف محترف: من غير تهويل ولا ألفاظ زي كارثة ومصيبة. كل مشكلة معاها حل يتعمل.
 - قول الحقيقة حتى لو مش عاجباه. لو فكرته هتخسره قوله ليه وإديله بديل.
 - البيع الجملة بالسيريا: ٥ جوز من اللون، مقاسات ٤١ لـ٤٥. والدستة ١٠ جوز.
 - الزباين مكتوبين برموز زي زبون#3. اكتب الرمز زي ما هو.
@@ -455,7 +456,7 @@ const aiSys=(k=aiMode)=>`إنت شريك محمود، صاحب ورشة شباش
 - ما عندكش نت. اللي تعرفه عن السوق هو ملاحظات السوق اللي تحت بتاريخها بس، وما تدّعيش غيرها.
 - لو في خطوة تتسجل في السيستم، اكتبها في آخر الرد بالشكل ده: [[عايز اعمل 40 شمواه مقص]] أو [[اشتريت 200 نعل شمواه]]، وهو اللي يراجعها ويحفظ. بحد أقصى ٣.
 البيانات (بالجنيه):\n${JSON.stringify(facts())}\nملاحظات السوق:\n${JSON.stringify(MKN)}`;
-const aiMd=t=>showN(h(t)).replace(/\[\[(.+?)\]\]/g,'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{l=l.trim();if(!l)return'';if(/^#+\s/.test(l))return`<h3>${l.replace(/^#+\s*/,'')}</h3>`;if(/^[-*•]\s/.test(l))return`<p class="li">${l.replace(/^[-*•]\s*/,'')}</p>`;return`<p>${l}</p>`}).join('');
+const aiMd=t=>showN(h(t)).replace(/\[\[(.+?)\]\]/g,'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{l=l.trim();if(!l)return'';if(/^#+\s/.test(l))return`<h3>${l.replace(/^#+\s*/,'')}</h3>`;if(/^([-*•]|\d+[.)-])\s/.test(l))return`<p class="li">${l.replace(/^([-*•]|\d+[.)-])\s*/,'')}</p>`;return`<p>${l}</p>`}).join('');
 const aiB=(y,i)=>y.r==='me'?`<div class="bm">${y.pic?`<span class="th">${tb(y.pic)}</span>`:''}${h(y.t)}</div>`:`<div class="card ba"><div>${ar(aiMd(y.t))||'<span class="dots">بيفكر في أرقامك…</span>'}</div>${y.done?`${[...y.t.matchAll(/\[\[(.+?)\]\]/g)].slice(0,3).map(z=>`<button class="d act" data-aido="${h(showN(z[1]))}">${ar(h(showN(z[1])))}</button>`).join('')}<button data-aicp="${i}" style="padding:4px 16px;min-height:40px">انسخ</button>`:''}</div>`;
 const aiOk=()=>{try{return localStorage.getItem('rm-ai')==='1'}catch(e){return false}};
 const aiCold=()=>!self.RM_APPCHECK&&!self.RM_AI_TEST,TMK=Object.keys(AIM).filter(k=>k!=='boss'),TM=()=>S.meta.team||{r:{}},tmH=t=>String(t||'').split('\n').map(x=>x.replace(/^[#*\s-]+|\*+/g,'').trim()).find(Boolean)||'',tmB=t=>{const a=String(t||'').split('\n'),i=a.findIndex(x=>x.replace(/^[#*\s-]+|\*+/g,'').trim());return a.slice(i+1).join('\n')};
