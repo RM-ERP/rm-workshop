@@ -21,6 +21,9 @@ const api={collection:(c,o)=>({onSnapshot:(n,e)=>(o?base().collection(c).orderBy
 self.claude={use:n=>n==='db'?got:Promise.resolve(null)};
 // الموظفين: كل واحد حسابه في members/{uid}، وصاحب الشغل بس اللي بيضيف ويوقف
 self.RM={role:'owner',say,
+ uid0:()=>user.uid,
+ // نسخة الكتالوج العامة: pub/{uid}_w للجملة و pub/{uid}_r للقطاعي
+ pub:(k,x)=>Promise.race([fs.collection('pub').doc(user.uid+'_'+k).set({...x,o:user.uid}),new Promise((_,n)=>setTimeout(()=>n({code:'slow'}),15000))]),
  onStaff:(n,e)=>fs.collection('members').where('o','==',user.uid).onSnapshot(s=>n(s.docs.map(d=>({id:d.id,...d.data()}))),e),
  setStaff:(id,on)=>fs.collection('members').doc(id).set({on},{merge:true}),
  async addStaff(o){const a=firebase.initializeApp(self.RM_CONFIG,'staff'+Date.now());try{const au=a.auth();await au.setPersistence('none');const r=await au.createUserWithEmailAndPassword(o.email,o.pw);await fs.collection('members').doc(r.user.uid).set({o:user.uid,n:o.n,email:o.email,role:'col',on:true});await au.signOut()}finally{a.delete().catch(()=>{})}},

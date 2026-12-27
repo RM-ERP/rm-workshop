@@ -25,6 +25,13 @@ service cloud.firestore {
         && request.resource.data.amt is number
         && request.resource.data.amt > 0;
     }
+    // الكتالوج: أي حد معاه اللينك يقراه وهو شغال، وصاحبه بس اللي ينشره
+    match /pub/{id} {
+      allow get: if resource.data.on == true;
+      allow create, update: if signed()
+        && (id == request.auth.uid + '_w' || id == request.auth.uid + '_r')
+        && request.resource.data.o == request.auth.uid;
+    }
     match /members/{id} {
       allow get: if signed() && (request.auth.uid == id || resource.data.o == request.auth.uid);
       allow list: if signed() && resource.data.o == request.auth.uid;

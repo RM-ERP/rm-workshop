@@ -7,3 +7,6 @@ self.RM_CONFIG = {
   messagingSenderId: "2720322085",
   appId: "1:2720322085:web:9898dd4a54516b10e7a5cc"
 };
+// المساعد الذكي. الموديلات بالترتيب، ومفتاح الحماية (عام) بيتحط بعد التفعيل من Firebase.
+self.RM_MODELS = ["gemini-3.8-flash", "gemini-4-hydrogen"];
+self.RM_APPCHECK = "";
