@@ -31,7 +31,7 @@ jobs:
           printf '%s' "$KEY" > "$RUNNER_TEMP/k.json"
           node -e 'const k=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));if(k.project_id!=="rm-workshop-7eec9")throw Error("wrong project")' "$RUNNER_TEMP/k.json" || { echo "::error::The key text is not complete or is for another project"; exit 1; }
           unset KEY
-          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/k.json" npx --yes firebase-tools@14 deploy --only firestore:rules,hosting --project rm-workshop-7eec9 --non-interactive
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/k.json" npx --yes firebase-tools@14 deploy --only hosting --project rm-workshop-7eec9 --non-interactive
       - name: Clean
         if: always()
         run: rm -f "$RUNNER_TEMP/k.json"
