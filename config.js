@@ -8,5 +8,5 @@ self.RM_CONFIG = {
   appId: "1:2720322085:web:9898dd4a54516b10e7a5cc"
 };
 // المساعد الذكي. الموديلات بالترتيب، ومفتاح الحماية (عام) بيتحط بعد التفعيل من Firebase.
-self.RM_MODELS = ["gemini-helium", "gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
+self.RM_MODELS = ["gemini-3.5-flash-lite", "gemini-helium", "gemini-4-hydrogen"];
 self.RM_APPCHECK = "6Ldpx1EuAAAAAEkB9NOxrhhX2PXd7iIc1k1VvXY2";
