@@ -9,4 +9,6 @@ self.RM_CONFIG = {
 };
 // المساعد الذكي. الموديلات بالترتيب، ومفتاح الحماية (عام) بيتحط بعد التفعيل من Firebase.
 self.RM_MODELS = ["gemini-3.5-flash-lite", "gemini-helium", "gemini-4-hydrogen"];
+// موديلات البحث المباشر في جوجل بالترتيب. الأول بيشتغل بحساب فوترة، والتاني ممكن يشتغل مجانًا.
+self.RM_WEB = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
 self.RM_APPCHECK = "6Ldpx1EuAAAAAEkB9NOxrhhX2PXd7iIc1k1VvXY2";
